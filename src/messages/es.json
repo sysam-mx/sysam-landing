@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "titleTemplate": "%s - Studio",
+    "titleDefault": "Studio - Estudio de desarrollo galardonado con sede en Dinamarca"
+  },
+  "header": {
+    "home": "Inicio",
+    "contactUs": "Contáctanos",
+    "toggleNavigation": "Abrir o cerrar navegación",
+    "nav": {
+      "work": "Nuestro trabajo",
+      "about": "Nosotros",
+      "process": "Nuestro proceso",
+      "blog": "Blog"
+    },
+    "ourOffices": "Nuestras oficinas",
+    "followUs": "Síguenos"
+  },
+  "footer": {
+    "sections": {
+      "work": "Trabajo",
+      "company": "Empresa",
+      "connect": "Conecta"
+    },
+    "links": {
+      "about": "Nosotros",
+      "process": "Proceso",
+      "blog": "Blog",
+      "contactUs": "Contáctanos",
+      "seeAll": "Ver todos"
+    },
+    "newsletter": {
+      "title": "Suscríbete a nuestro boletín",
+      "description": "Suscríbete para recibir las últimas noticias de diseño, artículos, recursos e inspiración.",
+      "emailAddress": "Correo electrónico",
+      "submit": "Enviar"
+    },
+    "copyright": "© Studio Agency Inc. {year}"
+  },
+  "contactSection": {
+    "title": "Cuéntanos sobre tu proyecto",
+    "cta": "Di Hej",
+    "ourOffices": "Nuestras oficinas"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "Lo sentimos, no pudimos encontrar la página que buscas.",
+    "backHome": "Ir a la página de inicio"
+  }
+}

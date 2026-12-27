@@ -1,4 +1,5 @@
 import rehypeShiki from '@leafac/rehype-shiki'
+import createNextIntlPlugin from 'next-intl/plugin'
 import nextMDX from '@next/mdx'
 import { Parser } from 'acorn'
 import jsx from 'acorn-jsx'
@@ -54,6 +55,8 @@ function remarkMDXLayout(source, metaName) {
   }
 }
 
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+
 export default async function config() {
   let highlighter = await shiki.getHighlighter({
     theme: 'css-variables',
@@ -92,5 +95,5 @@ export default async function config() {
     },
   })
 
-  return withMDX(nextConfig)
+  return withNextIntl(withMDX(nextConfig))
 }
