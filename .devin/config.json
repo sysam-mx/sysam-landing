@@ -1,0 +1,9 @@
+{
+  "requiredPlugins": [
+    {
+      "source": "git-subdir",
+      "url": "https://github.com/sysam-mx/sysam-agents.git",
+      "path": "plugins/sysamco"
+    }
+  ]
+}
