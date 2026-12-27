@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "titleTemplate": "%s - Studio",
+    "titleDefault": "Studio - Award winning developer studio based in Denmark"
+  },
+  "header": {
+    "home": "Home",
+    "contactUs": "Contact us",
+    "toggleNavigation": "Toggle navigation",
+    "nav": {
+      "work": "Our Work",
+      "about": "About Us",
+      "process": "Our Process",
+      "blog": "Blog"
+    },
+    "ourOffices": "Our offices",
+    "followUs": "Follow us"
+  },
+  "footer": {
+    "sections": {
+      "work": "Work",
+      "company": "Company",
+      "connect": "Connect"
+    },
+    "links": {
+      "about": "About",
+      "process": "Process",
+      "blog": "Blog",
+      "contactUs": "Contact us",
+      "seeAll": "See all"
+    },
+    "newsletter": {
+      "title": "Sign up for our newsletter",
+      "description": "Subscribe to get the latest design news, articles, resources and inspiration.",
+      "emailAddress": "Email address",
+      "submit": "Submit"
+    },
+    "copyright": "© Studio Agency Inc. {year}"
+  },
+  "contactSection": {
+    "title": "Tell us about your project",
+    "cta": "Say Hej",
+    "ourOffices": "Our offices"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Sorry, we couldn’t find the page you’re looking for.",
+    "backHome": "Go to the home page"
+  }
+}
