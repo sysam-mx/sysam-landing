@@ -6,7 +6,10 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {
@@ -36,14 +39,21 @@
     "unified-conditional": "0.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
     "@types/node": "^24.1.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.5.3",
+    "jsdom": "31.3.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "@types/react": "19.2.14",
