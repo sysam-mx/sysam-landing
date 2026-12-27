@@ -14,6 +14,19 @@ import { unifiedConditional } from 'unified-conditional'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
+  webpack: compileMDXAsServerComponents,
+}
+
+function compileMDXAsServerComponents(config, { defaultLoaders }) {
+  for (let rule of config.module.rules) {
+    if (rule?.use?.[0] === defaultLoaders.babel) {
+      rule.use[0] = {
+        ...defaultLoaders.babel,
+        options: { ...defaultLoaders.babel.options, bundleLayer: 'rsc' },
+      }
+    }
+  }
+  return config
 }
 
 function remarkMDXLayout(source, metaName) {
