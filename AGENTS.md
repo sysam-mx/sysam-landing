@@ -18,7 +18,17 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Dev server quirks
 
-The dev server runs in Docker (`sysamco-dev-landing-1`, edge `http://landing.sysamco.localhost:4300`). Turbopack degrades badly when files or cache directories are deleted underneath it (including `.next/types`): response times spiral from ~100ms to tens of seconds in `application-code`. The fix is always `docker restart sysamco-dev-landing-1` — not code changes. If the service feels slow, check `docker logs sysamco-dev-landing-1 --tail 30` for multi-second request times before assuming a code regression.
+The dev server runs in Docker (`sysamco-dev-landing-1`, edge `http://landing.sysamco.localhost:4300`). The dev cache degrades badly when files or cache directories are deleted underneath it (including `.next/types`): response times spiral from ~100ms to tens of seconds in `application-code`. The first fix is `docker restart sysamco-dev-landing-1` — not code changes. If the service feels slow, check `docker logs sysamco-dev-landing-1 --tail 30` for multi-second request times before assuming a code regression.
+
+If errors persist across restarts — e.g. module-resolution failures like `Couldn't find next-intl config file` while the same code runs fine outside Docker — the persistent `.next` cache volume is poisoned and restarting is not enough, because the volume survives the container. Clear it with the container stopped, never while it is running:
+
+```
+docker stop sysamco-dev-landing-1
+docker run --rm -v sysamco-dev_landing-next-cache:/cache alpine sh -c "rm -rf /cache/*"
+docker start sysamco-dev-landing-1
+```
+
+The first boot after clearing is slow: the container reruns `npm ci` and recompiles everything from a cold cache.
 
 ## The blog is dormant by design
 
