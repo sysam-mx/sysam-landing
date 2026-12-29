@@ -58,15 +58,11 @@ test.describe('routes', () => {
   const routes = [
     '/',
     '/about',
-    '/process',
-    '/work',
-    '/work/family-fund',
-    '/work/phobia',
-    '/work/unseal',
-    '/blog',
-    '/blog/3-lessons-we-learned-going-back-to-the-office',
-    '/blog/a-short-guide-to-component-naming',
-    '/blog/future-of-web-development',
+    '/lab',
+    '/consulting',
+    '/projects',
+    '/projects/tlahtolli-ai',
+    '/projects/ninemi-ai',
     '/contact',
   ]
 
@@ -74,6 +70,16 @@ test.describe('routes', () => {
     test(`${route} responds successfully`, async ({ page }) => {
       const response = await page.goto(route)
       expect(response?.status()).toBe(200)
+    })
+  }
+
+  // Renamed or hidden without redirects: these must stay 404.
+  const retiredRoutes = ['/process', '/work', '/blog']
+
+  for (const route of retiredRoutes) {
+    test(`${route} responds with 404`, async ({ page }) => {
+      const response = await page.goto(route)
+      expect(response?.status()).toBe(404)
     })
   }
 
