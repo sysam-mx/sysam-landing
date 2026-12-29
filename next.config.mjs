@@ -1,4 +1,5 @@
 import rehypeShiki from '@leafac/rehype-shiki'
+import createNextIntlPlugin from 'next-intl/plugin'
 import nextMDX from '@next/mdx'
 import { Parser } from 'acorn'
 import jsx from 'acorn-jsx'
@@ -14,6 +15,24 @@ import { unifiedConditional } from 'unified-conditional'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
+  webpack: compileMDXAsServerComponents,
+  allowedDevOrigins: [
+    'landing.sysamco.localhost',
+    'host.docker.internal',
+    'landing',
+  ],
+}
+
+function compileMDXAsServerComponents(config, { defaultLoaders }) {
+  for (let rule of config.module.rules) {
+    if (rule?.use?.[0] === defaultLoaders.babel) {
+      rule.use[0] = {
+        ...defaultLoaders.babel,
+        options: { ...defaultLoaders.babel.options, bundleLayer: 'rsc' },
+      }
+    }
+  }
+  return config
 }
 
 function remarkMDXLayout(source, metaName) {
@@ -40,6 +59,8 @@ function remarkMDXLayout(source, metaName) {
     )
   }
 }
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 export default async function config() {
   let highlighter = await shiki.getHighlighter({
@@ -71,13 +92,13 @@ export default async function config() {
             [[remarkMDXLayout, '@/app/blog/wrapper', 'article']],
           ],
           [
-            new RegExp(`^${escapeStringRegexp(path.resolve('src/app/work'))}`),
-            [[remarkMDXLayout, '@/app/work/wrapper', 'caseStudy']],
+            new RegExp(`^${escapeStringRegexp(path.resolve('src/app/projects'))}`),
+            [[remarkMDXLayout, '@/app/projects/wrapper', 'caseStudy']],
           ],
         ],
       ],
     },
   })
 
-  return withMDX(nextConfig)
+  return withNextIntl(withMDX(nextConfig))
 }

@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
@@ -14,6 +16,8 @@ export default async function BlogArticleWrapper({
   article: MDXEntry<Article>
   children: React.ReactNode
 }) {
+  // Blog is hidden for now — renders 404 but content is preserved.
+  notFound()
   let allArticles = await loadArticles()
   let moreArticles = allArticles
     .filter(({ metadata }) => metadata !== article)

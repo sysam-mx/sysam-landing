@@ -6,14 +6,17 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "browserslist": "defaults, not ie <= 11",
   "dependencies": {
     "@leafac/rehype-shiki": "^2.2.1",
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
-    "@next/mdx": "16.1.6",
+    "@next/mdx": "16.5.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/mdx": "^2.0.13",
     "acorn": "^8.15.0",
@@ -22,7 +25,8 @@
     "escape-string-regexp": "^5.0.0",
     "fast-glob": "^3.3.3",
     "framer-motion": "^12.23.11",
-    "next": "16.1.6",
+    "next": "16.5.3",
+    "next-intl": "4.17.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "recma-import-images": "0.0.3",
@@ -35,14 +39,21 @@
     "unified-conditional": "0.0.2"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
     "@types/node": "^24.1.0",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.1",
     "eslint": "^9.39.4",
-    "eslint-config-next": "^16.1.6",
+    "eslint-config-next": "^16.5.3",
+    "jsdom": "31.3.0",
     "prettier": "^3.8.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "0.34.3"
+    "sharp": "0.35.6",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "@types/react": "19.2.14",

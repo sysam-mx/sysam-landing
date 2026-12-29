@@ -1,0 +1,429 @@
+{
+  "metadata": {
+    "titleTemplate": "%s - Sysam",
+    "titleDefault": "Sysam - Independent Product & Innovation Lab"
+  },
+  "header": {
+    "home": "Home",
+    "contactUs": "Contact us",
+    "toggleNavigation": "Toggle navigation",
+    "nav": {
+      "work": "Projects",
+      "about": "About Us",
+      "lab": "The Lab",
+      "consulting": "Consulting",
+      "blog": "Blog"
+    },
+    "ourOffices": "Our offices",
+    "followUs": "Follow us"
+  },
+  "footer": {
+    "sections": {
+      "work": "Projects",
+      "company": "Company",
+      "connect": "Connect"
+    },
+    "links": {
+      "about": "About",
+      "lab": "The Lab",
+      "blog": "Blog",
+      "contactUs": "Contact us",
+      "seeAll": "See all",
+      "consulting": "Consulting"
+    },
+    "newsletter": {
+      "title": "Sign up for our newsletter",
+      "description": "Subscribe to receive the latest news about our products, new launches, and lab experiments.",
+      "emailAddress": "Email address",
+      "submit": "Submit"
+    },
+    "copyright": "© Sysam {year}"
+  },
+  "contactSection": {
+    "title": "Let’s talk about your next project",
+    "cta": "Get in touch",
+    "ourOffices": "Our office",
+    "description": "Tell us about your project, your idea, or your business, and let’s explore together how we can help you make it real."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Sorry, we couldn’t find the page you’re looking for.",
+    "backHome": "Go to the home page"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Product & Innovation Lab",
+      "title": "We build ideas into products.",
+      "description": "Sysam is an independent technology studio building digital products, intelligent platforms, and innovative solutions for the real world. We explore ideas, experiment with emerging technologies, and turn promising concepts into impactful digital products."
+    },
+    "products": {
+      "heading": "Some of our products and projects."
+    },
+    "showcase": {
+      "title": "Ideas that became products.",
+      "intro": "Every lab product starts as a hypothesis and ends up in the hands of real users. These are some of ours.",
+      "caseStudyLabel": "Case study",
+      "tlahtolli": {
+        "meta": "2025",
+        "title": "Learn languages by practicing with AI agents",
+        "description": "tlahtolli.ai is a language-learning platform: users practice vocabulary and expressions through text and voice sessions with AI agents."
+      },
+      "ninemi": {
+        "meta": "In development",
+        "title": "Build better habits. Live better.",
+        "description": "ninemi.ai is a personal habit and activity management platform powered by AI — helping people organize their daily lives, stay consistent, and understand their own behavior patterns."
+      },
+      "teaser": {
+        "title": "What’s next?",
+        "description": "The lab’s next experiment is already on its way."
+      }
+    },
+    "teamMessage": {
+      "quote": "We help companies and entrepreneurs build technology to the same standard we build our own products. We seek strategic collaborations where our engineering and product development experience brings real value."
+    },
+    "services": {
+      "eyebrow": "Technology Consulting & Engineering",
+      "title": "Specialized engineering and technology development services.",
+      "intro": "We work with companies, entrepreneurs, and organizations that need to build, modernize, or scale their digital products and platforms.",
+      "items": {
+        "strategy": {
+          "title": "Strategy & architecture",
+          "description": "Strategic technology consulting, software architecture, and systems audit and optimization."
+        },
+        "products": {
+          "title": "Digital product development",
+          "description": "End-to-end design and construction of digital products and SaaS platforms, including custom solutions."
+        },
+        "ai": {
+          "title": "AI & automation",
+          "description": "Integration of artificial intelligence into existing products and automation of business processes."
+        },
+        "modernization": {
+          "title": "Modernization & technical leadership",
+          "description": "Modernization of existing systems and engineering advisory for teams that need technical direction."
+        }
+      }
+    }
+  },
+  "lab": {
+    "metadata": {
+      "title": "The Lab",
+      "description": "How an idea becomes a product: the Sysam lab's process, end to end."
+    },
+    "intro": {
+      "eyebrow": "Product & Innovation Lab",
+      "title": "How an idea becomes a product.",
+      "description": "The lab is the heart of Sysam: this is where we identify problems, experiment with emerging technologies, and turn ideas into digital products that reach the market. This is our process, end to end."
+    },
+    "phases": {
+      "explore": {
+        "title": "Explore",
+        "body": "Everything starts with a problem worth solving. We observe the real world — industries, communities, our own experience — to identify problems and opportunities where technology can make a difference.",
+        "tagsTitle": "Included in this phase",
+        "tags": [
+          "Problem identification",
+          "Business opportunities",
+          "Technology trends",
+          "Market observation"
+        ]
+      },
+      "validate": {
+        "title": "Validate",
+        "body": "Not every idea deserves to be built. We research each one: we validate that the problem is real, that there are users willing to use the solution, and that the model can sustain itself as a business. Ideas that don't pass this filter are discarded quickly — and that is also a success of the process.",
+        "tagsTitle": "Included in this phase",
+        "tags": [
+          "Research",
+          "User validation",
+          "Market analysis",
+          "Feasibility"
+        ]
+      },
+      "design": {
+        "title": "Design",
+        "body": "Validated ideas take shape. We design the digital product: its experience, its interface, and its identity. Every product from the lab is born with its own brand, domain, and personality — they are not internal exercises, they are products made for the real world.",
+        "tags": [
+          "User experience",
+          "Interface design",
+          "Brand identity",
+          "Prototypes"
+        ],
+        "tagsTitle": "Included in this phase"
+      },
+      "build": {
+        "title": "Build",
+        "body": "We develop and implement the technology: full-stack engineering, cloud infrastructure, and integration of emerging technologies — including artificial intelligence when it brings real value. We build for production from day one, not disposable demos.",
+        "tags": [
+          "Software architecture",
+          "Full-stack engineering",
+          "Cloud infrastructure",
+          "CI/CD",
+          "AI integration",
+          "Automated testing"
+        ],
+        "tagsTitle": "Included in this phase"
+      },
+      "launch": {
+        "title": "Launch",
+        "body": "The product goes to market. We handle the launch, the acquisition of the first users, and the learning that comes with them. The first contact with real users is where an idea starts to become a real product.",
+        "tags": [
+          "Go-to-market strategy",
+          "Beta program",
+          "User acquisition",
+          "User onboarding",
+          "Metrics and analytics",
+          "Feedback and iteration"
+        ],
+        "tagsTitle": "Included in this phase"
+      },
+      "scale": {
+        "title": "Scale",
+        "body": "A launched product is only the beginning. We work on monetization and growth, operate the platform, and evolve it. The lab maintains and improves its products in production — tlahtolli.ai is living proof.",
+        "tags": [
+          "Monetization",
+          "Growth strategy",
+          "User retention",
+          "Production operations",
+          "Support and maintenance",
+          "Product evolution"
+        ],
+        "tagsTitle": "Included in this phase"
+      }
+    },
+    "principles": {
+      "eyebrow": "Lab principles",
+      "title": "The principles that guide the lab",
+      "intro": "Six principles guide everything we build in the lab — and explain why we build it this way.",
+      "items": {
+        "quality": {
+          "title": "Quality",
+          "body": "Every product is built to the same engineering standard from day one: clean code, testing, and attention to detail. Quality is not a final phase — it is the way we work."
+        },
+        "scalability": {
+          "title": "Scalability",
+          "body": "We design the architecture with growth in mind: products that start small but are ready to scale when users arrive."
+        },
+        "reliability": {
+          "title": "Reliability",
+          "body": "We build software you can rely on: tested, monitored, and operated in production by the same team that wrote it."
+        },
+        "innovation": {
+          "title": "Innovation",
+          "body": "We constantly experiment with emerging technologies — and adopt them when they bring real value to the product, not because of hype."
+        },
+        "userExperience": {
+          "title": "User experience",
+          "body": "Technology is a means, not an end. Every product decision is made with the people who will use it in mind."
+        },
+        "continuousImprovement": {
+          "title": "Continuous improvement",
+          "body": "A product is never finished. We operate, measure, and continuously evolve it once it is in the hands of real users."
+        }
+      }
+    }
+  },
+  "consulting": {
+    "metadata": {
+      "title": "Consulting",
+      "description": "Specialized engineering and technology development services: strategy, digital products, AI, and modernization."
+    },
+    "intro": {
+      "eyebrow": "Technology Consulting & Engineering",
+      "title": "A technology partner to build, modernize, and scale.",
+      "description": "We work with companies, entrepreneurs, and organizations that need to build, modernize, or scale their digital products and platforms. We seek strategic collaborations where our engineering and product development experience brings real value."
+    },
+    "services": {
+      "strategy": {
+        "title": "Strategy and architecture",
+        "body": "Before writing a single line of code, we understand your business. We help you make technology decisions with a long-term vision: software architecture, technology selection, and audits of existing systems to identify what to optimize and how.",
+        "tagsTitle": "Included in this service",
+        "tags": [
+          "Strategic consulting",
+          "Software architecture",
+          "Systems audit",
+          "Technology optimization"
+        ]
+      },
+      "products": {
+        "title": "Digital product development",
+        "body": "We design and build digital products end to end: SaaS platforms, web applications, and custom solutions. With the same team and the same standard we use to build our own products.",
+        "tagsTitle": "Included in this service",
+        "tags": [
+          "SaaS platforms",
+          "Web applications",
+          "Custom solutions",
+          "From idea to production"
+        ]
+      },
+      "ai": {
+        "title": "AI and automation",
+        "body": "We integrate artificial intelligence where it brings real value: business process automation, intelligent agents, and AI capabilities inside existing products. No hype — only measurable results.",
+        "tagsTitle": "Included in this service",
+        "tags": [
+          "AI integration",
+          "Process automation",
+          "Intelligent agents",
+          "Measurable results"
+        ]
+      },
+      "modernization": {
+        "title": "Modernization and technical leadership",
+        "body": "We modernize legacy systems without stopping your operation, and support your team with technical leadership and engineering advice: technical direction, best practices, and mentoring for teams that want to level up.",
+        "tagsTitle": "Included in this service",
+        "tags": [
+          "Systems modernization",
+          "Technical leadership",
+          "Engineering advice",
+          "Team mentoring"
+        ]
+      }
+    },
+    "howWeWork": {
+      "eyebrow": "How we work",
+      "title": "Collaboration, not outsourcing.",
+      "intro": "This is what working with us is like: close to your team, with serious engineering and product vision.",
+      "items": {
+        "selective": {
+          "title": "Selected projects",
+          "body": "We don't take everything that comes our way. We choose projects where we can bring real value — and we say no when we are not the right partner."
+        },
+        "senior": {
+          "title": "Senior engineering",
+          "body": "You work directly with experienced engineers who have built and operated real products in production — no layers of intermediaries."
+        },
+        "integration": {
+          "title": "Integration with your team",
+          "body": "We embed ourselves in your team and your operation. We understand your business before proposing technology."
+        },
+        "productVision": {
+          "title": "Product vision",
+          "body": "We don't just execute tasks: we think about your product as if it were our own, because building products is what we do every day."
+        },
+        "transparency": {
+          "title": "Transparency",
+          "body": "Direct and honest communication about progress, risks, and costs. No surprises."
+        },
+        "endToEnd": {
+          "title": "From strategy to production",
+          "body": "We accompany the entire cycle: from the architecture decision to launch and operation."
+        }
+      }
+    }
+  },
+  "contact": {
+    "metadata": {
+      "title": "Contact",
+      "description": "Let's talk about your next project. Tell us about your idea, your project, or your business."
+    },
+    "intro": {
+      "eyebrow": "Contact",
+      "title": "Let's work together.",
+      "description": "Whether it's an idea, a project, or a running business — tell us about it and let's explore how we can help."
+    },
+    "form": {
+      "heading": "Project inquiries",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "phone": "Phone",
+      "message": "Message",
+      "submit": "Send message"
+    },
+    "details": {
+      "officeHeading": "Our office",
+      "officeIntro": "We are based in Guadalajara — but we work with clients anywhere.",
+      "emailHeading": "Email us",
+      "emails": {
+        "general": {
+          "label": "The lab",
+          "address": "infolab@sysam.co"
+        },
+        "partnerships": {
+          "label": "Consulting",
+          "address": "infoconsulting@sysam.com"
+        }
+      },
+      "followHeading": "Follow us"
+    }
+  },
+  "about": {
+    "metadata": {
+      "title": "About us",
+      "description": "Sysam is an independent technology, innovation, and digital product development studio, born in Guadalajara, Mexico."
+    },
+    "intro": {
+      "eyebrow": "About us",
+      "title": "An independent technology and innovation studio.",
+      "lead": "Sysam is an independent technology, innovation, and digital product development studio, born in Guadalajara, Mexico. We create our own products and collaborate strategically with companies that need to build, modernize, or scale theirs.",
+      "p1": "The project was born in Guadalajara by engineers and people who have worked for years in the world of digital platform development, going through almost every cycle of their life: conception and design, building, launch, operation, and evolution of products used by real people. Sysam is the natural consequence of that journey: a studio of our own where all that experience is put to work without intermediaries or compromises.",
+      "p2": "The studio stands on two complementary pillars. In the lab we explore problems, experiment with emerging technologies, and launch our own products to market, taking care of their entire lifecycle. In consulting we put that same experience — proven in production, not in presentations — at the service of companies and entrepreneurs looking for a serious technology partner. Both branches share knowledge, infrastructure, and capabilities, and strengthen each other."
+    },
+    "missionVision": {
+      "missionTitle": "Mission",
+      "mission": "To create our own digital products that solve real problems, and to put our engineering experience at the service of companies that need to build, modernize, or scale their technology.",
+      "visionTitle": "Vision",
+      "vision": "To be a venture studio recognized for creating digital platforms that people use every day, and the go-to technology partner for companies that build in earnest."
+    },
+    "method": {
+      "eyebrow": "Our method",
+      "title": "A continuous improvement method.",
+      "intro": "The same cycle guides everything we build — the lab's products and our clients' projects.",
+      "items": {
+        "analysis": {
+          "title": "Problem analysis",
+          "body": "Everything starts by deeply understanding the problem — the real one, not the one that appears at first sight."
+        },
+        "design": {
+          "title": "Solution design",
+          "body": "We define the solution before building it: what gets built, for whom, and why."
+        },
+        "construction": {
+          "title": "Construction",
+          "body": "Serious engineering from day one: clean code, testing, and architecture designed to grow."
+        },
+        "measurement": {
+          "title": "Measurement",
+          "body": "What isn't measured can't be improved. Metrics and analytics from launch, not after."
+        },
+        "recalibration": {
+          "title": "Recalibration",
+          "body": "Data corrects the course: we adjust what doesn't work and reinforce what does."
+        },
+        "iteration": {
+          "title": "Iteration",
+          "body": "And the cycle starts again. Every iteration leaves the product better than the one before."
+        }
+      }
+    },
+    "quote": "If it can be imagined, we can build it. Every great platform started as an idea someone decided to build."
+  },
+  "projects": {
+    "metadata": {
+      "title": "Projects",
+      "description": "Every project here started as an idea and is now a real product. These are their stories."
+    },
+    "intro": {
+      "eyebrow": "Projects",
+      "title": "What we have built.",
+      "description": "Every project here started as an idea and is now a real product. These are their stories: the problems they solve, how they were built, and where they are headed."
+    },
+    "list": {
+      "heading": "Projects",
+      "readMore": "View project"
+    },
+    "quote": {
+      "text": "An idea without execution is just a dream. At Sysam we dedicate ourselves to the hard part: turning ideas into reality.",
+      "name": "Armando Alejandre",
+      "role": "Founder & CEO, Sysam"
+    },
+    "products": {
+      "heading": "The lab's products"
+    },
+    "detail": {
+      "eyebrow": "Case Study",
+      "client": "Project",
+      "year": "Year",
+      "service": "Type",
+      "more": "Other projects"
+    }
+  }
+}

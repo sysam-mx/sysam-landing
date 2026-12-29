@@ -1,43 +1,45 @@
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
 import { Logo } from '@/components/Logo'
 import { socialMediaProfiles } from '@/components/SocialMedia'
 
-const navigation = [
-  {
-    title: 'Work',
-    links: [
-      { title: 'FamilyFund', href: '/work/family-fund' },
-      { title: 'Unseal', href: '/work/unseal' },
-      { title: 'Phobia', href: '/work/phobia' },
-      {
-        title: (
-          <>
-            See all <span aria-hidden="true">&rarr;</span>
-          </>
-        ),
-        href: '/work',
-      },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { title: 'About', href: '/about' },
-      { title: 'Process', href: '/process' },
-      { title: 'Blog', href: '/blog' },
-      { title: 'Contact us', href: '/contact' },
-    ],
-  },
-  {
-    title: 'Connect',
-    links: socialMediaProfiles,
-  },
-]
-
 function Navigation() {
+  let t = useTranslations('footer')
+
+  const navigation = [
+    {
+      title: t('sections.work'),
+      links: [
+        { title: 'tlahtolli.ai', href: '/projects/tlahtolli-ai' },
+        { title: 'ninemi.ai', href: '/projects/ninemi-ai' },
+        {
+          title: (
+            <>
+              {t('links.seeAll')} <span aria-hidden="true">&rarr;</span>
+            </>
+          ),
+          href: '/projects',
+        },
+      ],
+    },
+    {
+      title: t('sections.company'),
+      links: [
+        { title: t('links.about'), href: '/about' },
+        { title: t('links.lab'), href: '/lab' },
+        { title: t('links.consulting'), href: '/consulting' },
+        { title: t('links.contactUs'), href: '/contact' },
+      ],
+    },
+    {
+      title: t('sections.connect'),
+      links: socialMediaProfiles,
+    },
+  ]
+
   return (
     <nav>
       <ul role="list" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
@@ -79,27 +81,28 @@ function ArrowIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 }
 
 function NewsletterForm() {
+  let t = useTranslations('footer.newsletter')
+
   return (
     <form className="max-w-sm">
       <h2 className="font-display text-sm font-semibold tracking-wider text-neutral-950">
-        Sign up for our newsletter
+        {t('title')}
       </h2>
       <p className="mt-4 text-sm text-neutral-700">
-        Subscribe to get the latest design news, articles, resources and
-        inspiration.
+        {t('description')}
       </p>
       <div className="relative mt-6">
         <input
           type="email"
-          placeholder="Email address"
+          placeholder={t('emailAddress')}
           autoComplete="email"
-          aria-label="Email address"
+          aria-label={t('emailAddress')}
           className="block w-full rounded-2xl border border-neutral-300 bg-transparent py-4 pr-20 pl-6 text-base/6 text-neutral-950 ring-4 ring-transparent transition placeholder:text-neutral-500 focus:border-neutral-950 focus:ring-neutral-950/5 focus:outline-hidden"
         />
         <div className="absolute inset-y-1 right-1 flex justify-end">
           <button
             type="submit"
-            aria-label="Submit"
+            aria-label={t('submit')}
             className="flex aspect-square h-full items-center justify-center rounded-xl bg-neutral-950 text-white transition hover:bg-neutral-800"
           >
             <ArrowIcon className="w-4" />
@@ -111,6 +114,8 @@ function NewsletterForm() {
 }
 
 export function Footer() {
+  let t = useTranslations('footer')
+
   return (
     <Container as="footer" className="mt-24 w-full sm:mt-32 lg:mt-40">
       <FadeIn>
@@ -125,7 +130,7 @@ export function Footer() {
             <Logo className="h-8" fillOnHover />
           </Link>
           <p className="text-sm text-neutral-700">
-            © Studio Agency Inc. {new Date().getFullYear()}
+            {t('copyright', { year: new Date().getFullYear() })}
           </p>
         </div>
       </FadeIn>
