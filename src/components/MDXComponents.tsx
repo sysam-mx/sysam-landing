@@ -53,7 +53,10 @@ export const MDXComponents = {
         )}
       >
         <div className="max-sm:min-w-full max-sm:flex-none max-sm:px-6">
-          <table {...props} />
+          <table
+            {...props}
+            className="[&_td:first-child]:whitespace-nowrap [&_th:first-child]:whitespace-nowrap"
+          />
         </div>
       </div>
     )
@@ -85,13 +88,19 @@ export const MDXComponents = {
     return <div className={clsx('typography', className)} {...props} />
   },
   wrapper({ className, ...props }: React.ComponentPropsWithoutRef<'div'>) {
+    // Next.js forwards page props (searchParams, params) through the MDX
+    // pipeline — strip them so they don't end up as unknown DOM attributes.
+    let domProps = { ...props } as Record<string, unknown>
+    delete domProps.searchParams
+    delete domProps.params
+
     return (
       <div
         className={clsx(
           '*:mx-auto *:max-w-3xl *:first:mt-0! *:last:mb-0!',
           className,
         )}
-        {...props}
+        {...domProps}
       />
     )
   },

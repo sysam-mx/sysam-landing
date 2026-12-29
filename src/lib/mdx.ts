@@ -4,18 +4,19 @@ import glob from 'fast-glob'
 async function loadEntries<T extends { date: string }>(
   directory: string,
   metaName: string,
+  filename = 'page.mdx',
 ): Promise<Array<MDXEntry<T>>> {
   return (
     await Promise.all(
-      (await glob('**/page.mdx', { cwd: `src/app/${directory}` })).map(
-        async (filename) => {
-          let metadata = (await import(`../app/${directory}/${filename}`))[
+      (await glob(`**/${filename}`, { cwd: `src/app/${directory}` })).map(
+        async (file) => {
+          let metadata = (await import(`../app/${directory}/${file}`))[
             metaName
           ] as T
           return {
             ...metadata,
             metadata,
-            href: `/${directory}/${filename.replace(/\/page\.mdx$/, '')}`,
+            href: `/${directory}/${file.slice(0, -(filename.length + 1))}`,
           }
         },
       ),
@@ -60,6 +61,6 @@ export function loadArticles() {
   return loadEntries<Article>('blog', 'article')
 }
 
-export function loadCaseStudies() {
-  return loadEntries<CaseStudy>('work', 'caseStudy')
+export function loadCaseStudies(locale: string) {
+  return loadEntries<CaseStudy>('projects', 'caseStudy', `content.${locale}.mdx`)
 }

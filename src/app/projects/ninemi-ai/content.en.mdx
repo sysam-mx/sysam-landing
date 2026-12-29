@@ -1,0 +1,54 @@
+import logo from '@/images/products/ninemi-logomark.svg'
+import imageHero from './hero.jpg'
+
+export const caseStudy = {
+  client: 'ninemi.ai',
+  title: 'Build better habits. Live better.',
+  description:
+    'ninemi.ai is a personal habit and activity management platform powered by artificial intelligence — your personal life intelligence.',
+  summary: [
+    'ninemi.ai is a personal habit and activity management platform powered by artificial intelligence, designed to help people organize their daily activities, build healthy habits, stay consistent, and better understand their own behavior patterns.',
+    'Currently in development inside the lab — moving through exploration, validation, and prototyping.',
+  ],
+  logo,
+  image: { src: imageHero },
+  date: '2026-01',
+  service: 'Wellness',
+}
+
+## Overview
+
+ninemi.ai is the lab's second product experiment, currently in development. The platform lets users create recurring activities tied to different dimensions of their lives — health, nutrition, learning, productivity, and personal wellbeing — set their frequency, track them, and log their completion.
+
+Instead of simply reminding people what they have to do, ninemi.ai uses the activity history each user generates to analyze it with artificial intelligence: identifying patterns, recognizing progress, detecting improvement opportunities, and offering personalized recommendations.
+
+## The problem
+
+Traditional habit trackers quickly turn into guilt machines: broken streaks, insistent reminders, and metrics that punish instead of motivate. And even when they faithfully record data, that data just sits there — nobody interprets it, nobody tells you what it means or what you could do differently. Most people quit within weeks, not for lack of willpower, but because the tool works against them.
+
+## The product vision
+
+ninemi.ai starts from a core principle: the product must never become a source of pressure, guilt, or anxiety. The goal is sustainable consistency — progress, not perfection.
+
+- **Recurring activities** tied to life dimensions, not just loose tasks: users define what they want to cultivate and how often.
+- **Frictionless logging**: marking completion takes seconds, not minutes.
+- **AI-powered analysis** over each person's real history: patterns, progress, weak spots, and personalized recommendations.
+- **Zero guilt by design**: the product celebrates consistency and understands pauses — real life is not a perfect streak.
+
+## Planned architecture
+
+ninemi.ai will be built on the same architecture the lab already validated in production with tlahtolli.ai — that is exactly the point of the model: each new product does not start from scratch, it inherits a proven foundation:
+
+| Service | Role | Planned stack |
+| --- | --- | --- |
+| **Landing** | Public marketing site, bilingual | Next.js — continuous deployment on Vercel |
+| **Web app** | The habit-tracking application | Next.js, React, TypeScript, Tailwind, NextAuth |
+| **API** | Business logic: activities, logs, AI analysis | Rails API-only, PostgreSQL, Redis + Sidekiq |
+| **Auth** | Shared identity provider | Rails, Devise + Doorkeeper (OIDC) |
+| **n8n** | Automations and operational workflows | Self-hosted n8n |
+
+The infrastructure will replicate the same model: local development with Docker Compose, production on AWS with EC2, RDS, and ECR, and CI/CD pipelines in GitHub Actions with automated deployment and rollback.
+
+## Current state
+
+The product is in the earliest phases of the lab's process: problem exploration, hypothesis validation, and prototyping. The architecture described above is the planned technical direction — it will be built as the product moves toward launch.

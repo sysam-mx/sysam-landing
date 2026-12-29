@@ -16,6 +16,9 @@ export function ContactSection() {
             <h2 className="font-display text-3xl font-medium text-balance text-white sm:text-4xl">
               {t('title')}
             </h2>
+            <p className="mt-4 text-base text-neutral-300">
+              {t('description')}
+            </p>
             <div className="mt-6 flex">
               <Button href="/contact" invert>
                 {t('cta')}
