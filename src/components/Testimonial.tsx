@@ -8,10 +8,12 @@ import { GridPattern } from '@/components/GridPattern'
 export function Testimonial({
   children,
   client,
+  attribution,
   className,
 }: {
   children: React.ReactNode
-  client: { logo: ImageProps['src']; name: string }
+  client?: { logo: ImageProps['src']; name: string }
+  attribution?: React.ReactNode
   className?: string
 }) {
   return (
@@ -34,7 +36,10 @@ export function Testimonial({
               </p>
             </blockquote>
             <figcaption className="mt-10">
-              <Image src={client.logo} alt={client.name} unoptimized />
+              {attribution ??
+                (client && (
+                  <Image src={client.logo} alt={client.name} unoptimized />
+                ))}
             </figcaption>
           </figure>
         </FadeIn>

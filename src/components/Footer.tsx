@@ -13,16 +13,15 @@ function Navigation() {
     {
       title: t('sections.work'),
       links: [
-        { title: 'FamilyFund', href: '/work/family-fund' },
-        { title: 'Unseal', href: '/work/unseal' },
-        { title: 'Phobia', href: '/work/phobia' },
+        { title: 'tlahtolli.ai', href: '/projects/tlahtolli-ai' },
+        { title: 'ninemi.ai', href: '/projects/ninemi-ai' },
         {
           title: (
             <>
               {t('links.seeAll')} <span aria-hidden="true">&rarr;</span>
             </>
           ),
-          href: '/work',
+          href: '/projects',
         },
       ],
     },
@@ -30,8 +29,8 @@ function Navigation() {
       title: t('sections.company'),
       links: [
         { title: t('links.about'), href: '/about' },
-        { title: t('links.process'), href: '/process' },
-        { title: t('links.blog'), href: '/blog' },
+        { title: t('links.lab'), href: '/lab' },
+        { title: t('links.consulting'), href: '/consulting' },
         { title: t('links.contactUs'), href: '/contact' },
       ],
     },

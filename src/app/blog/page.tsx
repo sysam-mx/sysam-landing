@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
 }
 
 export default async function Blog() {
+  // Blog is hidden for now — renders 404 but content is preserved.
+  notFound()
   let articles = await loadArticles()
 
   return (

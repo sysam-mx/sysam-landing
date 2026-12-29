@@ -1,4 +1,6 @@
-import { useId } from 'react'
+'use client'
+
+import { useEffect, useId, useRef, useState } from 'react'
 import Image, { type ImageProps } from 'next/image'
 import clsx from 'clsx'
 
@@ -22,30 +24,86 @@ const shapes = [
 
 type ImagePropsWithOptionalAlt = Omit<ImageProps, 'alt'> & { alt?: string }
 
+type CycleImage = {
+  src: ImageProps['src']
+  shape?: 0 | 1 | 2
+}
+
 export function StylizedImage({
   shape = 0,
+  images,
   className,
   ...props
-}: ImagePropsWithOptionalAlt & { shape?: 0 | 1 | 2 }) {
+}: ImagePropsWithOptionalAlt & {
+  shape?: 0 | 1 | 2
+  images?: CycleImage[]
+}) {
   let id = useId()
-  let { width, height, path } = shapes[shape]
+  let [index, setIndex] = useState(0)
+  let [zoomed, setZoomed] = useState(false)
+
+  let cycling = Boolean(images && images.length > 1)
+  let imagesRef = useRef(images)
+
+  useEffect(() => {
+    imagesRef.current = images
+  }, [images])
+
+  useEffect(() => {
+    if (!cycling) return
+    let timers: Array<ReturnType<typeof setTimeout>> = []
+
+    function cycle() {
+      // Zoom in (0.5s transition), hold, zoom out, then swap the image
+      setZoomed(true)
+      timers.push(
+        setTimeout(() => {
+          setZoomed(false)
+          timers.push(
+            setTimeout(() => {
+              setIndex((i) => (i + 1) % imagesRef.current!.length)
+              timers.push(setTimeout(cycle, 4000))
+            }, 550),
+          )
+        }, 1500),
+      )
+    }
+
+    timers.push(setTimeout(cycle, 4000))
+    return () => timers.forEach(clearTimeout)
+  }, [cycling])
+
+  let active = cycling && images ? images[index] : null
+  let activeShape = active?.shape ?? shape
+  let activeSrc = active?.src
+  let { width, height, path } = shapes[activeShape]
 
   return (
     <div
       className={clsx(
         className,
-        'relative flex aspect-719/680 w-full grayscale',
+        'relative flex aspect-719/680 w-full',
       )}
     >
       <svg viewBox={`0 0 ${width} ${height}`} fill="none" className="h-full">
         <g clipPath={`url(#${id}-clip)`} className="group">
-          <g className="origin-center scale-100 transition duration-500 motion-safe:group-hover:scale-105">
+          <g
+            className={clsx(
+              'origin-center transition duration-500',
+              cycling
+                ? zoomed
+                  ? 'scale-105'
+                  : 'scale-100'
+                : 'scale-100 motion-safe:group-hover:scale-105',
+            )}
+          >
             <foreignObject width={width} height={height}>
               <Image
                 alt=""
                 className="w-full bg-neutral-100 object-cover"
                 style={{ aspectRatio: `${width} / ${height}` }}
                 {...props}
+                src={activeSrc ?? props.src}
               />
             </foreignObject>
           </g>

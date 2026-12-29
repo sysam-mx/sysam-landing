@@ -149,12 +149,12 @@ function Navigation() {
   return (
     <nav className="mt-px font-display text-5xl font-medium tracking-tight text-white">
       <NavigationRow>
-        <NavigationItem href="/work">{t('work')}</NavigationItem>
         <NavigationItem href="/about">{t('about')}</NavigationItem>
+        <NavigationItem href="/lab">{t('lab')}</NavigationItem>
       </NavigationRow>
       <NavigationRow>
-        <NavigationItem href="/process">{t('process')}</NavigationItem>
-        <NavigationItem href="/blog">{t('blog')}</NavigationItem>
+        <NavigationItem href="/consulting">{t('consulting')}</NavigationItem>
+        <NavigationItem href="/projects">{t('work')}</NavigationItem>
       </NavigationRow>
     </nav>
   )

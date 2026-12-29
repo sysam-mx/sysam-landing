@@ -1,0 +1,156 @@
+import logo from '@/images/products/tlahto.svg'
+import imageHero from './hero.jpg'
+
+export const caseStudy = {
+  client: 'tlahtolli.ai',
+  title: 'Aprende idiomas practicando con agentes de AI',
+  description:
+    'tlahtolli.ai es una plataforma de aprendizaje de idiomas donde los usuarios practican vocabulario y expresiones en sesiones de texto y voz con agentes de AI.',
+  summary: [
+    'tlahtolli.ai es una plataforma de aprendizaje de idiomas donde los usuarios practican vocabulario y expresiones en sesiones de texto y voz con agentes de AI.',
+    'Diseñada, construida y operada completamente dentro del lab — desde el concepto de producto hasta la plataforma corriendo en producción.',
+  ],
+  logo,
+  image: { src: imageHero },
+  date: '2025-01',
+  service: 'Educación',
+}
+
+## Resumen
+
+tlahtolli.ai es una plataforma de aprendizaje de idiomas construida alrededor de una idea simple: un idioma se aprende usándolo. En lugar de tarjetas y ejercicios aislados, el usuario practica vocabulario, conversación y pronunciación interactuando con agentes y modelos de AI que lo corrigen en contexto y adaptan cada sesión a su nivel.
+
+## El problema
+
+La teoría aporta las bases para aprender un idioma: vocabulario, estructuras y reglas. El reto aparece al intentar usar ese conocimiento. Desarrollar fluidez requiere practicar con frecuencia, formular respuestas, trabajar la pronunciación y recibir correcciones que ayuden a identificar qué mejorar. No siempre se dispone de espacios o acompañamiento para hacerlo con esa frecuencia. Los agentes y modelos de AI permiten crear oportunidades de práctica adaptadas al nivel de cada persona y ofrecer retroalimentación mientras practica.
+
+## El producto
+
+Cada pieza del producto está construida sobre integraciones cuidadosamente elegidas, orquestadas bajo una misma lógica: usar la tecnología correcta para cada tarea.
+
+- **OpenAI** impulsa conversaciones con agentes de AI.
+- **ElevenLabs y OpenAI TTS** aportan voces de alta fidelidad.
+- **Voces del navegador** permiten leer texto en voz alta.
+- **Grabación de audio en el navegador** permite capturar voz para la práctica.
+- **Azure Speech** evalúa la pronunciación.
+- **Stripe** gestiona suscripciones y recargas de presupuesto de AI.
+- **SendGrid** se utiliza para el envío de correos electrónicos.
+- **Google y Facebook** permiten iniciar sesión con cuentas existentes.
+- **Google Analytics 4 y Meta Pixel** miden la actividad digital.
+- **Google Gemini** genera imágenes.
+- **ImgBB** aloja imágenes.
+
+## Arquitectura
+
+La plataforma es un ecosistema de servicios independientes — cada uno con su propio repositorio, su propio pipeline y un dominio de responsabilidad claro:
+
+| Servicio | Rol | Stack |
+| --- | --- | --- |
+| **Auth** | Gestiona registro, inicio de sesión, acceso con Google y Facebook, confirmación de cuentas y recuperación de contraseñas. Emite la identidad OIDC para los demás servicios, sincroniza usuarios con la API mediante SCIM y envía correos a través de SendGrid. | Rails, PostgreSQL, Devise + Doorkeeper (OIDC), Solid Queue |
+| **API** | Centraliza el catálogo y los datos de práctica; registra sesiones, intentos y métricas; coordina los servicios de AI y voz; gestiona suscripciones, recargas y presupuestos de uso. También procesa eventos de Stripe y envía correos del ciclo de vida. | Rails, Ruby, PostgreSQL, Redis, Sidekiq |
+| **Web app** | Es la interfaz de la plataforma: permite explorar y organizar vocabulario, practicar por texto y voz, consultar sesiones y métricas, y administrar suscripciones y consumo. Se comunica con la API y utiliza auth para el acceso. | Next.js, React, TypeScript, Tailwind CSS, NextAuth |
+| **Landing** | Presenta el producto y los planes en un sitio público bilingüe. Dirige a las personas al registro y, cuando está configurada, mide la actividad del sitio. | Next.js, React, Tailwind CSS — despliegue continuo en Vercel |
+| **n8n** | Obtiene contenido de la API y coordina la generación de textos, imágenes y videos para redes sociales. Crea tickets en Jira para que el equipo revise el material y apruebe su publicación. | n8n self-hosted, PostgreSQL |
+
+La autenticación está centralizada: el servicio de auth es el proveedor OIDC en el que confían tanto la web app como la API, y sincroniza los usuarios hacia la API vía SCIM. La web app nunca toca la base de datos directamente — todo pasa por la API.
+
+El correo también se distribuye entre servicios: auth envía confirmaciones de cuenta, recuperación de acceso y recordatorios mediante Action Mailer y Solid Queue; en producción utiliza SendGrid por SMTP. La API envía avisos sobre suscripciones, pagos y práctica mediante Action Mailer y Sidekiq, con entrega por SMTP configurable.
+
+## Entornos
+
+**Desarrollo.** Todo el ecosistema corre localmente con Docker Compose detrás de un edge proxy — cada servicio con su propio subdominio local, replicando la topología de producción. Las pruebas automatizadas no dependen de servicios externos: las llamadas a terceros se simulan dentro del entorno de test, de modo que la suite es reproducible y no requiere credenciales ni conexión a los proveedores reales.
+
+**Producción.** AWS: instancias EC2 con Docker Compose y Caddy como reverse proxy con TLS automático, PostgreSQL en RDS, Redis para trabajos en segundo plano y caché, imágenes Docker en ECR. La landing se despliega en Vercel. El acceso a producción es únicamente vía AWS SSM.
+
+## CI/CD
+
+Cada servicio tiene su propio pipeline en GitHub Actions:
+
+- **En cada PR**: lint, typecheck, suite de tests con cobertura, build de la aplicación y de su imagen Docker.
+- **Al integrar a main**: build de imagen → push a ECR → despliegue automatizado en EC2 vía SSM, con migraciones como parte del arranque.
+- **Rollback**: workflow manual dedicado que redespliega cualquier versión anterior.
+- **Landing**: despliegue continuo con la integración de Git de Vercel — `main` va a producción y cada rama genera su propio preview.
+
+## Ingeniería de AI
+
+Cada modo de práctica no es un servicio monolítico de AI, sino un orquestador que compone agentes especializados. Cada agente tiene una sola responsabilidad — traducir, generar una pregunta, evaluar una respuesta, evaluar la pronunciación, leer un texto en voz alta —, un solo proveedor detrás y un contrato de entrada y salida explícito, lo que permite cambiar de proveedor o agregar fallbacks sin modificar al orquestador. En total son ocho agentes distribuidos en los tres modos de práctica: el modo de texto guiado, por ejemplo, usa un generador de preguntas y un evaluador de respuestas como agentes independientes, mientras que el modo de pronunciación combina un traductor, el evaluador de pronunciación de Azure y el lector de voz del navegador.
+
+El consumo de modelos está gobernado por una capa propia de la API: enrutamiento de modelos según la tarea, presupuestos de uso por plan, registro de gasto por usuario y feature flags con cadenas de fallback — si un proveedor falla o se desactiva, el sistema cambia a la siguiente opción disponible sin interrumpir el servicio.
+
+## Automatización de contenidos
+
+La producción de contenido para redes sociales se coordina desde n8n y utiliza la misma información con la que funciona tlahtolli.ai. Mediante solicitudes HTTPS a la API, los flujos obtienen frases, palabras y temas del catálogo. Esos recursos sirven como punto de partida tanto para los videos como para los textos que los acompañan; el contenido no se prepara manualmente por separado para cada publicación.
+
+Los flujos usan Google Gemini para generar imágenes, ImgBB para alojarlas y sharp para procesarlas. Generan videos cortos con Creatomate y usan OpenAI para redactar copies y comentarios a partir de los recursos obtenidos de la plataforma. n8n coordina las llamadas a estos servicios y reúne los materiales resultantes.
+
+Cada video terminado genera un ticket en un tablero de Jira donde el equipo puede revisar el video y el contenido asociado. La publicación depende de una aprobación humana: el sistema automatiza la obtención de recursos y la producción de materiales, pero no sustituye la decisión editorial sobre qué se publica.
+
+## Herramientas y Tecnologías
+
+<TagList>
+  <TagListItem>Next.js</TagListItem>
+  <TagListItem>React</TagListItem>
+  <TagListItem>TypeScript</TagListItem>
+  <TagListItem>Tailwind CSS</TagListItem>
+  <TagListItem>NextAuth</TagListItem>
+  <TagListItem>next-intl</TagListItem>
+  <TagListItem>Headless UI</TagListItem>
+  <TagListItem>Framer Motion</TagListItem>
+  <TagListItem>Nivo</TagListItem>
+  <TagListItem>Ruby</TagListItem>
+  <TagListItem>Rails</TagListItem>
+  <TagListItem>Devise</TagListItem>
+  <TagListItem>Doorkeeper</TagListItem>
+  <TagListItem>OIDC</TagListItem>
+  <TagListItem>SCIM</TagListItem>
+  <TagListItem>Flipper</TagListItem>
+  <TagListItem>PostgreSQL</TagListItem>
+  <TagListItem>Redis</TagListItem>
+  <TagListItem>Sidekiq</TagListItem>
+  <TagListItem>sidekiq-cron</TagListItem>
+  <TagListItem>Solid Queue</TagListItem>
+  <TagListItem>Solid Cache</TagListItem>
+  <TagListItem>Solid Cable</TagListItem>
+  <TagListItem>n8n</TagListItem>
+  <TagListItem>sharp</TagListItem>
+  <TagListItem>Web Speech API</TagListItem>
+  <TagListItem>MediaRecorder API</TagListItem>
+  <TagListItem>Storybook</TagListItem>
+  <TagListItem>Git</TagListItem>
+</TagList>
+
+### Integraciones
+
+<TagList>
+  <TagListItem>OpenAI</TagListItem>
+  <TagListItem>OpenAI TTS</TagListItem>
+  <TagListItem>ElevenLabs</TagListItem>
+  <TagListItem>Azure Speech</TagListItem>
+  <TagListItem>Stripe</TagListItem>
+  <TagListItem>SendGrid</TagListItem>
+  <TagListItem>Creatomate</TagListItem>
+  <TagListItem>Jira</TagListItem>
+  <TagListItem>Google Gemini</TagListItem>
+  <TagListItem>ImgBB</TagListItem>
+  <TagListItem>Google Analytics 4</TagListItem>
+  <TagListItem>Meta Pixel</TagListItem>
+  <TagListItem>Google OAuth</TagListItem>
+  <TagListItem>Facebook OAuth</TagListItem>
+</TagList>
+
+### Infraestructura y despliegue
+
+<TagList>
+  <TagListItem>Docker Compose</TagListItem>
+  <TagListItem>Caddy</TagListItem>
+  <TagListItem>AWS EC2</TagListItem>
+  <TagListItem>AWS RDS</TagListItem>
+  <TagListItem>AWS ECR</TagListItem>
+  <TagListItem>AWS SSM</TagListItem>
+  <TagListItem>AWS IAM</TagListItem>
+  <TagListItem>AWS STS</TagListItem>
+  <TagListItem>AWS CloudFormation</TagListItem>
+  <TagListItem>Vercel</TagListItem>
+  <TagListItem>GitHub</TagListItem>
+  <TagListItem>GitHub Actions</TagListItem>
+</TagList>

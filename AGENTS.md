@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Dev server quirks
+
+The dev server runs in Docker (`sysamco-dev-landing-1`, edge `http://landing.sysamco.localhost:4300`). Turbopack degrades badly when files or cache directories are deleted underneath it (including `.next/types`): response times spiral from ~100ms to tens of seconds in `application-code`. The fix is always `docker restart sysamco-dev-landing-1` — not code changes. If the service feels slow, check `docker logs sysamco-dev-landing-1 --tail 30` for multi-second request times before assuming a code regression.

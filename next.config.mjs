@@ -16,6 +16,11 @@ import { unifiedConditional } from 'unified-conditional'
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
   webpack: compileMDXAsServerComponents,
+  allowedDevOrigins: [
+    'landing.sysamco.localhost',
+    'host.docker.internal',
+    'landing',
+  ],
 }
 
 function compileMDXAsServerComponents(config, { defaultLoaders }) {
@@ -87,8 +92,8 @@ export default async function config() {
             [[remarkMDXLayout, '@/app/blog/wrapper', 'article']],
           ],
           [
-            new RegExp(`^${escapeStringRegexp(path.resolve('src/app/work'))}`),
-            [[remarkMDXLayout, '@/app/work/wrapper', 'caseStudy']],
+            new RegExp(`^${escapeStringRegexp(path.resolve('src/app/projects'))}`),
+            [[remarkMDXLayout, '@/app/projects/wrapper', 'caseStudy']],
           ],
         ],
       ],
