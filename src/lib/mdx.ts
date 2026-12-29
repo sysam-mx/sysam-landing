@@ -1,5 +1,11 @@
 import { type ImageProps } from 'next/image'
 import glob from 'fast-glob'
+// Case studies are registered statically instead of scanning the filesystem:
+// serverless bundles do not ship `src/app`, so a runtime glob finds nothing.
+import { caseStudy as ninemiEn } from '@/app/projects/ninemi-ai/content.en.mdx'
+import { caseStudy as ninemiEs } from '@/app/projects/ninemi-ai/content.es.mdx'
+import { caseStudy as tlahtolliEn } from '@/app/projects/tlahtolli-ai/content.en.mdx'
+import { caseStudy as tlahtolliEs } from '@/app/projects/tlahtolli-ai/content.es.mdx'
 
 async function loadEntries<T extends { date: string }>(
   directory: string,
@@ -61,6 +67,21 @@ export function loadArticles() {
   return loadEntries<Article>('blog', 'article')
 }
 
-export function loadCaseStudies(locale: string) {
-  return loadEntries<CaseStudy>('projects', 'caseStudy', `content.${locale}.mdx`)
+const caseStudyRegistry: Array<{
+  slug: string
+  es: CaseStudy
+  en: CaseStudy
+}> = [
+  { slug: 'tlahtolli-ai', es: tlahtolliEs as CaseStudy, en: tlahtolliEn as CaseStudy },
+  { slug: 'ninemi-ai', es: ninemiEs as CaseStudy, en: ninemiEn as CaseStudy },
+]
+
+export function loadCaseStudies(locale: string): Array<MDXEntry<CaseStudy>> {
+  let lang: 'en' | 'es' = locale.startsWith('en') ? 'en' : 'es'
+  return caseStudyRegistry
+    .map((entry) => {
+      let metadata = entry[lang]
+      return { ...metadata, metadata, href: `/projects/${entry.slug}` }
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
 }
