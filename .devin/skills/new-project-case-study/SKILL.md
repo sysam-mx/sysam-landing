@@ -41,7 +41,7 @@ src/app/projects/<slug>/
 ```
 
 - `page.tsx` is byte-for-byte the same pattern as the existing projects; copy it.
-- The `/projects` listing auto-discovers `content.<locale>.mdx` files — no manual registration anywhere.
+- The `/projects` listing reads from a **static registry** in `src/lib/mdx.ts` — serverless bundles do not ship `src/app` at runtime, so filesystem scanning finds nothing in production. Register the new project there: import its `caseStudy` metadata from both `content.es.mdx` and `content.en.mdx` and add one entry to `caseStudyRegistry` with its slug. Without this step the detail pages work but the project is invisible in the listing and in "Otros proyectos".
 - Case-study metadata (`client`, `title`, `description`, `summary`, `logo`, `image`, `date`, `service`) is exported per language inside each MDX; the metadata table labels come from `src/messages/*.json` and are already correct — do not change them.
 - Place the logo in `src/images/products/`.
 
@@ -60,7 +60,7 @@ Before declaring done:
 
 1. Spanish and English bullets/tags match one-to-one (same count, same order)
 2. HTTP 200 for `/projects/<slug>` with `Cookie: NEXT_LOCALE=es` and `=en`
-3. `/projects` listing shows the new project in both locales
+3. `/projects` listing shows the new project in both locales — verify against a production build (`npm run build` + `npm start`), not just the dev server: the static registry exists precisely because dev hides this failure
 4. `npx vitest run tests/unit` passes
 5. `npx tsc --noEmit` and lint pass
 6. No horizontal overflow at 390px viewport width
