@@ -19,3 +19,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Dev server quirks
 
 The dev server runs in Docker (`sysamco-dev-landing-1`, edge `http://landing.sysamco.localhost:4300`). Turbopack degrades badly when files or cache directories are deleted underneath it (including `.next/types`): response times spiral from ~100ms to tens of seconds in `application-code`. The fix is always `docker restart sysamco-dev-landing-1` — not code changes. If the service feels slow, check `docker logs sysamco-dev-landing-1 --tail 30` for multi-second request times before assuming a code regression.
+
+## The blog is dormant by design
+
+The `/blog` routes return 404 on purpose. The template blog code stays in the repo because it will be reactivated later, but it is not part of the public site — do not fix the 404s, do not delete the blog as dead code, and do not link to it. If it is ever reactivated, `loadArticles` in `src/lib/mdx.ts` needs the same static-registry treatment as `loadCaseStudies`: its runtime filesystem scan finds nothing in the serverless production bundle.
