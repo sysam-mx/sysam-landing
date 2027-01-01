@@ -129,7 +129,7 @@ export function Footer() {
           <Link href="/" aria-label="Home">
             <Logo className="h-8" fillOnHover />
           </Link>
-          <p className="text-sm text-neutral-700">
+          <p className="text-sm text-neutral-700" suppressHydrationWarning>
             {t('copyright', { year: new Date().getFullYear() })}
           </p>
         </div>
